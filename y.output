@@ -1,0 +1,351 @@
+Gramática
+
+    0 $accept: input $end
+
+    1 input: expr
+
+    2 expr: expr '+' expr
+    3     | expr '-' expr
+    4     | expr '*' expr
+    5     | expr '/' expr
+    6     | expr '^' expr
+    7     | SEN '(' expr ')'
+    8     | COS '(' expr ')'
+    9     | '(' expr ')'
+   10     | NUMBER
+
+
+Terminales con las reglas donde aparecen
+
+    $end (0) 0
+    '(' (40) 7 8 9
+    ')' (41) 7 8 9
+    '*' (42) 4
+    '+' (43) 2
+    '-' (45) 3
+    '/' (47) 5
+    '^' (94) 6
+    error (256)
+    NUMBER <dval> (258) 10
+    SEN (259) 7
+    COS (260) 8
+
+
+No terminales con las reglas donde aparecen
+
+    $accept (13)
+        on left: 0
+    input (14)
+        on left: 1
+        on right: 0
+    expr <dval> (15)
+        on left: 2 3 4 5 6 7 8 9 10
+        on right: 1 2 3 4 5 6 7 8 9
+
+
+Estado 0
+
+    0 $accept: • input $end
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    input  ir al estado 5
+    expr   ir al estado 6
+
+
+Estado 1
+
+   10 expr: NUMBER •
+
+    $default  reduce usando la regla 10 (expr)
+
+
+Estado 2
+
+    7 expr: SEN • '(' expr ')'
+
+    '('  desplazar e ir al estado 7
+
+
+Estado 3
+
+    8 expr: COS • '(' expr ')'
+
+    '('  desplazar e ir al estado 8
+
+
+Estado 4
+
+    9 expr: '(' • expr ')'
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 9
+
+
+Estado 5
+
+    0 $accept: input • $end
+
+    $end  desplazar e ir al estado 10
+
+
+Estado 6
+
+    1 input: expr •
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+
+    '+'  desplazar e ir al estado 11
+    '-'  desplazar e ir al estado 12
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 1 (input)
+
+
+Estado 7
+
+    7 expr: SEN '(' • expr ')'
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 16
+
+
+Estado 8
+
+    8 expr: COS '(' • expr ')'
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 17
+
+
+Estado 9
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+    9     | '(' expr • ')'
+
+    '+'  desplazar e ir al estado 11
+    '-'  desplazar e ir al estado 12
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+    ')'  desplazar e ir al estado 18
+
+
+Estado 10
+
+    0 $accept: input $end •
+
+    $default  aceptar
+
+
+Estado 11
+
+    2 expr: expr '+' • expr
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 19
+
+
+Estado 12
+
+    3 expr: expr '-' • expr
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 20
+
+
+Estado 13
+
+    4 expr: expr '*' • expr
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 21
+
+
+Estado 14
+
+    5 expr: expr '/' • expr
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 22
+
+
+Estado 15
+
+    6 expr: expr '^' • expr
+
+    NUMBER  desplazar e ir al estado 1
+    SEN     desplazar e ir al estado 2
+    COS     desplazar e ir al estado 3
+    '('     desplazar e ir al estado 4
+
+    expr  ir al estado 23
+
+
+Estado 16
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+    7     | SEN '(' expr • ')'
+
+    '+'  desplazar e ir al estado 11
+    '-'  desplazar e ir al estado 12
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+    ')'  desplazar e ir al estado 24
+
+
+Estado 17
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+    8     | COS '(' expr • ')'
+
+    '+'  desplazar e ir al estado 11
+    '-'  desplazar e ir al estado 12
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+    ')'  desplazar e ir al estado 25
+
+
+Estado 18
+
+    9 expr: '(' expr ')' •
+
+    $default  reduce usando la regla 9 (expr)
+
+
+Estado 19
+
+    2 expr: expr • '+' expr
+    2     | expr '+' expr •
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 2 (expr)
+
+
+Estado 20
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    3     | expr '-' expr •
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+
+    '*'  desplazar e ir al estado 13
+    '/'  desplazar e ir al estado 14
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 3 (expr)
+
+
+Estado 21
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    4     | expr '*' expr •
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 4 (expr)
+
+
+Estado 22
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    5     | expr '/' expr •
+    6     | expr • '^' expr
+
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 5 (expr)
+
+
+Estado 23
+
+    2 expr: expr • '+' expr
+    3     | expr • '-' expr
+    4     | expr • '*' expr
+    5     | expr • '/' expr
+    6     | expr • '^' expr
+    6     | expr '^' expr •
+
+    '^'  desplazar e ir al estado 15
+
+    $default  reduce usando la regla 6 (expr)
+
+
+Estado 24
+
+    7 expr: SEN '(' expr ')' •
+
+    $default  reduce usando la regla 7 (expr)
+
+
+Estado 25
+
+    8 expr: COS '(' expr ')' •
+
+    $default  reduce usando la regla 8 (expr)
